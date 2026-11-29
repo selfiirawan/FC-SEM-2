@@ -6,7 +6,7 @@ export default function Controls() {
 
   return (
     <div className="controls-section border shadow-sm p-7">
-      <h2 className="ms-2">Controls</h2>
+      <h3 className="ms-2">Controls</h3>
 
       <div className="d-flex mb-7">
         {/* sort */}
@@ -89,7 +89,7 @@ export default function Controls() {
       </div>
 
       {/* buttons */}
-      <div className="d-flex gap-2 mt-7 ms-3">
+      <div className="d-flex gap-5 mt-7 ms-3">
         <button type="button" className="btn-outline theme-primary">
           <i className="bi bi-download me-2"></i>
           Export JSON
