@@ -1,5 +1,6 @@
 import AddMovie from "./components/AddMovie";
 import Controls from "./components/Controls";
+import Movies from "./components/Movies";
 
 function App() {
   return (
@@ -9,7 +10,10 @@ function App() {
       <Controls />
       <AddMovie />
 
-      <h2>Movies</h2>
+      <div className="mt-10">
+        <h2>Movies</h2>
+        <Movies />
+      </div>
     </div>
   );
 }

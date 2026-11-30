@@ -29,7 +29,7 @@ export default function AddMovie() {
 
             {/* button */}
             <button type="submit" className="btn-solid theme-primary" style={{width: 100}}>
-                Add
+                ADD
             </button>
         </form>
     </div>
