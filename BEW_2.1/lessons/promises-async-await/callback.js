@@ -7,3 +7,25 @@ function greet(name, callback) {
 greet('John', function() {
     console.log('This is a callback function');
 });
+
+// callback in callback
+// aka callback hell
+function task1(callback) {
+    setTimeout(function() {
+        console.log("Task 1 completed")
+        callback()
+    }, 2000)
+}
+
+function task2(callback) {
+    setTimeout(function() {
+        console.log("Task 2 completed")
+        callback()
+    }, 1000)
+}
+
+task1(function() {
+    task2(function() {
+        console.log("All task completed")
+    })
+})
