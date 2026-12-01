@@ -46,7 +46,7 @@ promiseChain
     .finally(() => console.log("Clean-up actions"))
         
     
-// promise API (promise.all)
+// promise API (Promise.all)
 const promise1 = new Promise((resolve, reject) => {
     setTimeout(() => {
         resolve("Promise 1 completed")
@@ -55,10 +55,11 @@ const promise1 = new Promise((resolve, reject) => {
 
 const promise2 = new Promise((resolve, reject) => {
     setTimeout(() => {
-        resolve("Promise 2 completed")
+        // resolve("Promise 2 completed")
+        reject("Promise 2 error")
     }, 2000)
 })
 
-Promise.all(p=[promise1, promise2])
+Promise.all([promise1, promise2])
     .then(values => console.log(values))
     .catch(error => console.log("Error: ", error))
