@@ -5,8 +5,11 @@ const apiRoutes = require("./routes/api")
 // create an instance of express
 const app = express()
 
+// TYPE OF BUILDING MIDDLEWARE 
 // allow express app to accept incoming body as json
 // app.use(express.json())
+
+app.use(express.urlencoded({ extended: true }))
 
 // WILL COME OUT IN EXAM
 // app.use(express.static("public"))
@@ -41,6 +44,17 @@ app.use((req, res, next) => {
 
 // req - what comes in 
 // res - what goes out
+
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+    console.error(err.stack)
+    res.status(500).send("Something broke!")
+})
+
+app.get("/error", (req, res, next) => {
+    const err = new Error("Oh no! Something went wrong!")
+    next(err)
+})
 
 // define a route
 app.get('/', (req, res) => {
