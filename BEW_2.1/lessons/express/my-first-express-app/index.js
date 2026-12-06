@@ -49,9 +49,11 @@ app.use((req, res, next) => {
 app.use((err, req, res, next) => {
     console.error(err.stack)
     res.status(500).send("Something broke!")
+    // res.status(503).send("Something broke!")
 })
 
 app.get("/error", (req, res, next) => {
+    // res.status(503).send("Error")
     const err = new Error("Oh no! Something went wrong!")
     next(err)
 })
