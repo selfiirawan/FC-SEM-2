@@ -1,16 +1,14 @@
 const express = require('express');
-const route = require("./routes/route")
-const app = express();
+const app = express()
 
-
-
-
-
-
+const bookRouter = require("./routes/book-routes")
+const authorRouter = require("./routes/author-routes")
+const reviewRouter = require("./routes/review-routes")
 
 // Your routing and controller code goes here
-app.use()
-
+app.use("/books", bookRouter)
+app.use("/authors", authorRouter)
+app.use("/reviews", reviewRouter)
 
 const port = 3000
 app.listen(port, () => {
