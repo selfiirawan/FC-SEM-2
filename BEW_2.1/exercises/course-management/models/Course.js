@@ -5,7 +5,7 @@ const courseSchema = new Schema({
         type: String,
         required: true
     },
-    intructor: {
+    instructor: {
         type: Schema.Types.ObjectId,
         ref: "Instructor",
         required: true
