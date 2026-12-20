@@ -51,3 +51,17 @@ exports.updateCourse = async (req, res) => {
     }
     res.json(course)
 }
+
+exports.deleteCourse = async (req, res) => {
+    const courseId = req.params.id
+    const deletedCourse = await Course.findByIdAndDelete(courseId)
+    const remainingCourse = await Course.find()
+
+    const response = {
+        message: "Course deleted",
+        deletedCourse: deletedCourse,
+        remainingCourse: remainingCourse
+    }
+
+    res.json(response)
+}
