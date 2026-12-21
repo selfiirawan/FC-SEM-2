@@ -15,6 +15,12 @@ exports.createCourse = async (req, res) => {
 
     const instructorId = req.body.instructor
 
+    // this part is to update the instructor's coursesTaught 
+    // step 1: find which courses are taught by the instructor
+    // step 2: get the count of the total courses taught 
+    // step 3: get the instruvtor by req.body or refer to instructorId
+    // step 4: update the coursesTaught of the Instructor schema
+    // step 5: call .save() to update the instructor's details
     const courseTaughtByInstructor = await Course.find({ instructor: instructorId }) // Find all courses taught by same instructor
     const numberOfCourses = courseTaughtByInstructor.length // Get the number of courses
 
@@ -41,15 +47,31 @@ exports.updateCourse = async (req, res) => {
 
     await course.save()
 
+    // only do the update for Instructor's coursesTaught if instructorId is changed 
     if (instructorId !== undefined) {
-        const coursesTaughtByInstructor = await Course.find({ instructor: instructorId})
-        const numberOfCourses = coursesTaughtByInstructor.length
-
-        const instructor = await Instructor.findById(instructorId)
-        instructor.coursesTaught = numberOfCourses
-        await instructor.save()
+        updateInstructorsCoursesTaught()
     }
     res.json(course)
+}
+
+const updateInstructorsCoursesTaught = async () => {
+    // step 1: get all instructors [need their id to pass into courses filter]
+    const allInstructors = await Instructor.find()
+
+    // step 2: use .map() to iterate through all the instructors
+    allInstructors.map(async (instructor) => {
+        // step 3: get the id of each instructor
+        const instructorId = instructor._id
+
+        // step 4: get the course taught by the instructors based on id
+        const coursesTaughtByInstructor = await Course.find({ instructor: instructorId })
+
+        // step 5: get the number of courses taught by .length 
+        const numberOfCourses = coursesTaughtByInstructor.length
+
+        // step 6: update instructor's details with findByIdAndUpdate
+        await Instructor.findByIdAndUpdate(instructorId, { coursesTaught: numberOfCourses })
+    })
 }
 
 exports.deleteCourse = async (req, res) => {
