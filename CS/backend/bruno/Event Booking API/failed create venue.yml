@@ -1,0 +1,24 @@
+info:
+  name: failed create venue
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: localhost:3000/venues/
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Lake Castle",
+        "address": "25 Hululu",
+        "city": "Halala"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

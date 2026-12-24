@@ -1,0 +1,22 @@
+info:
+  name: update venue
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: localhost:3000/venues/6b2d06dce06442644e1d05a1
+  body:
+    type: json
+    data: |-
+      {
+        "city": "Hedwig"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
