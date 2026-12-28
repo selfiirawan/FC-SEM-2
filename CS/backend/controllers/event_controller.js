@@ -41,7 +41,7 @@ exports.updateEvent = async (req, res) => {
         if (req.body.venue !== undefined) {
             const venue = await Venue.findById(req.body.venue)
             if (!venue) {
-                res.status(404).json({ error: "Venue not found" })
+                return res.status(404).json({ error: "Venue not found" })
             }
         }
 
