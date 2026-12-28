@@ -1,0 +1,27 @@
+info:
+  name: "wrong category: 400"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/events/
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Who is JSON",
+        "description": "Getting to know JSON and his red flags.",
+        "category": "Action",
+        "date": "2027-01-16T11:30:00.000Z",
+        "price": 0,
+        "venue": "6b31e3544ecac49f559610ee"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

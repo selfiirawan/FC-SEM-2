@@ -1,16 +1,18 @@
 info:
-  name: update venue
+  name: failed create venue
   type: http
-  seq: 1
+  seq: 4
 
 http:
-  method: PUT
-  url: localhost:3000/venues/6b2d06dce06442644e1d05a1
+  method: POST
+  url: localhost:3000/venues/
   body:
     type: json
     data: |-
       {
-        "city": "Hedwig"
+        "name": "Lake Castle",
+        "address": "25 Hululu",
+        "city": "Halala"
       }
   auth: inherit
 

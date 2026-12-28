@@ -1,11 +1,11 @@
 info:
-  name: get by Id
+  name: get event by ID
   type: http
-  seq: 1
+  seq: 2
 
 http:
   method: GET
-  url: localhost:3000/venues/6b2d043370d4839e6a281eea
+  url: http://localhost:3000/events/6b31e3544ecac49f559610f4
   auth: inherit
 
 settings:
