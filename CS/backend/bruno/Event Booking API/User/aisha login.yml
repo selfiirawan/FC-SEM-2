@@ -1,0 +1,30 @@
+info:
+  name: aisha login
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/user/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "aisha@example.com",
+        "password": "password123"
+      }
+  auth:
+    type: bearer
+    token: ""
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("aishaToken", res.body.token)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
