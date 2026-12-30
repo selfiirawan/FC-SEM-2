@@ -1,0 +1,30 @@
+info:
+  name: ben login
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/user/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "ben@example.com",
+        "password": "password123"
+      }
+  auth:
+    type: bearer
+    token: "{{benToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("benToken", res.body.token)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

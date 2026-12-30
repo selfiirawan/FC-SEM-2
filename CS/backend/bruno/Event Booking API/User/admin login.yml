@@ -15,7 +15,7 @@ http:
       }
   auth:
     type: bearer
-    token: ({{adminToken}}
+    token: "{{adminToken}}"
 
 runtime:
   scripts:

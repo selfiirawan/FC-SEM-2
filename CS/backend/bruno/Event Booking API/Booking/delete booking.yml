@@ -1,0 +1,24 @@
+info:
+  name: delete booking
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: http://localhost:3000/bookings/6b34d442cc7108d7561bb8ac
+  body:
+    type: json
+    data: |-
+      {
+        "tickets": 5
+      }
+  auth:
+    type: bearer
+    token: "{{benToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
