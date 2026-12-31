@@ -5,8 +5,16 @@ info:
 
 http:
   method: PUT
-  url: ""
-  auth: inherit
+  url: http://localhost:3000/bookings/6b360f542ca03ef330ef32b4
+  body:
+    type: json
+    data: |-
+      {
+        "tickets": 6
+      }
+  auth:
+    type: bearer
+    token: "{{benToken}}"
 
 settings:
   encodeUrl: true

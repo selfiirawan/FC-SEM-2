@@ -5,14 +5,16 @@ info:
 
 http:
   method: DELETE
-  url: localhost:3000/venues/6b2d06dce06442644e1d05a1
+  url: localhost:3000/venues/6b3607fef747a57aaebe8a20
   body:
     type: json
     data: |-
       {
         "city": "Hedwig"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

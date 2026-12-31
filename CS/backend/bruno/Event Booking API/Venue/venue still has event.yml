@@ -1,0 +1,18 @@
+info:
+  name: venue still has event
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: http://localhost:3000/venues/6b3607fef747a57aaebe8a20
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,5 +1,6 @@
 const Event = require("../models/Event")
 const Venue = require("../models/Venue")
+const Booking = require("../models/Booking")
 
 exports.allEvents = async (req, res) => {
     try {
@@ -83,12 +84,12 @@ exports.updateEvent = async (req, res) => {
 
 exports.deleteEvent = async (req, res) => {
     try {
-        const eventId = req.params.id
-        const deletedEvent = await Event.findByIdAndDelete(eventId)
-
+        const deletedEvent = await Event.findByIdAndDelete(req.params.id)
         if (!deletedEvent) {
             return res.status(404).json({ error: "Event not found"})
         }
+
+        await Booking.deleteMany({ event: deletedEvent._id })
 
         const response = {
             message: "Event deleted",
