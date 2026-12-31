@@ -46,6 +46,10 @@ exports.createBooking = async (req, res) => {
             return res.status(404).json({ error: "Event not found" })
         }
 
+        if (event.date < new Date()) {
+            return res.status(400).json({ error: "This event is already over" })
+        }
+
         const newBooking = new Booking({
             event: req.body.event,
             user: req.user._id,
@@ -88,7 +92,7 @@ exports.deleteBooking = async (req, res) => {
         }
 
         if (req.user.role !== 'admin' && !booking.user.equals(req.user._id)) {
-            return req.status(403).json({ error: "This is not your booking" })
+            return res.status(403).json({ error: "This is not your booking" })
         }
 
         await booking.deleteOne()
