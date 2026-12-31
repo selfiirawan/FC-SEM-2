@@ -1,0 +1,27 @@
+info:
+  name: "401 : no auth "
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: http://localhost:3000/events/
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Why is JSON",
+        "description": "Why not Gamora",
+        "category": "Tech",
+        "date": "2027-01-16T11:30:00.000Z",
+        "price": 99,
+        "venue": "6b31e3544ecac49f559610ef"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

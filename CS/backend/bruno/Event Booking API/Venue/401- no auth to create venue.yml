@@ -1,7 +1,7 @@
 info:
-  name: user create venue
+  name: "401: no auth to create venue"
   type: http
-  seq: 8
+  seq: 6
 
 http:
   method: POST
@@ -10,14 +10,11 @@ http:
     type: json
     data: |-
       {
-        "name": "Test Hall",
-        "address": "1 Test Road",
-        "city": "George Town",
-        "capacity": 100
+        "name": "Lake Castle",
+        "address": "25 Hululu",
+        "city": "Halala"
       }
-  auth:
-    type: bearer
-    token: "{{aishaToken}}"
+  auth: inherit
 
 settings:
   encodeUrl: true

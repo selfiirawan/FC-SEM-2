@@ -1,14 +1,17 @@
 info:
-  name: "filter category "
+  name: filter date
   type: http
-  seq: 5
+  seq: 6
 
 http:
   method: GET
-  url: http://localhost:3000/events?category=Music
+  url: http://localhost:3000/events?from=2027-02-01&to=2027-02-28
   params:
-    - name: category
-      value: Music
+    - name: from
+      value: 2027-02-01
+      type: query
+    - name: to
+      value: 2027-02-28
       type: query
   auth: inherit
 

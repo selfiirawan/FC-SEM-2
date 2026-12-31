@@ -1,7 +1,7 @@
 info:
-  name: create venue without token
+  name: "403: user create venue"
   type: http
-  seq: 7
+  seq: 8
 
 http:
   method: POST
@@ -17,7 +17,7 @@ http:
       }
   auth:
     type: bearer
-    token: ""
+    token: "{{aishaToken}}"
 
 settings:
   encodeUrl: true

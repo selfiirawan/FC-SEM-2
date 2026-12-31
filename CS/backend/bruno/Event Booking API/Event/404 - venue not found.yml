@@ -1,7 +1,7 @@
 info:
-  name: "wrong category: 400"
+  name: "404 : venue not found"
   type: http
-  seq: 4
+  seq: 10
 
 http:
   method: POST
@@ -12,10 +12,10 @@ http:
       {
         "title": "Who is JSON",
         "description": "Getting to know JSON and his red flags.",
-        "category": "Action",
+        "category": "Tech",
         "date": "2027-01-16T11:30:00.000Z",
         "price": 0,
-        "venue": "6b31e3544ecac49f559610ee"
+        "venue": "000000000000000000000000"
       }
   auth: inherit
 

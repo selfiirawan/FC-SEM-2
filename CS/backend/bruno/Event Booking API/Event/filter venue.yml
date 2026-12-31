@@ -1,17 +1,14 @@
 info:
-  name: filter date
+  name: filter venue
   type: http
   seq: 7
 
 http:
   method: GET
-  url: http://localhost:3000/events?from=2027-02-01&to=2027-02-28
+  url: http://localhost:3000/events?venue=6b34cc0d16fb1a8c8359303f
   params:
-    - name: from
-      value: 2027-02-01
-      type: query
-    - name: to
-      value: 2027-02-28
+    - name: venue
+      value: 6b34cc0d16fb1a8c8359303f
       type: query
   auth: inherit
 

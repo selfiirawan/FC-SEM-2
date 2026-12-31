@@ -2,21 +2,26 @@ const Event = require("../models/Event")
 const Venue = require("../models/Venue")
 
 exports.allEvents = async (req, res) => {
-    const { category, venue, from, to } = req.query
+    try {
+        const { category, venue, from, to } = req.query
 
-    const requestQuery = {}
+        const requestQuery = {}
 
-    if (category !== undefined) requestQuery.category = category
-    if (venue !== undefined) requestQuery.venue = venue
+        if (category !== undefined) requestQuery.category = category
+        if (venue !== undefined) requestQuery.venue = venue
 
-    if (from !== undefined || to !== undefined) {
-        requestQuery.date = {}
-        if (from !== undefined) requestQuery.date.$gte = from
-        if (to !== undefined) requestQuery.date.$lte = to
+        if (from !== undefined || to !== undefined) {
+            requestQuery.date = {}
+            if (from !== undefined) requestQuery.date.$gte = from
+            if (to !== undefined) requestQuery.date.$lte = to
+        }
+
+        const events = await Event.find(requestQuery).populate("venue")
+        res.json(events)
+    } catch (err) {
+        res.status(400).json({ error: err.message })
     }
-
-    const events = await Event.find(requestQuery).populate("venue")
-    res.json(events)
+    
 }
 
 exports.getEventById = async (req, res) => {

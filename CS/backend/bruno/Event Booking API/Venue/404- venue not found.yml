@@ -1,0 +1,24 @@
+info:
+  name: "404: venue not found"
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: localhost:3000/venues/6b2d06dce06442644e1d0510
+  body:
+    type: json
+    data: |-
+      {
+        "city": "Hedwig"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

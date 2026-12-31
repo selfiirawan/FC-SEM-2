@@ -1,20 +1,21 @@
 info:
-  name: failed create venue
+  name: "404 : event not found"
   type: http
-  seq: 4
+  seq: 10
 
 http:
   method: POST
-  url: localhost:3000/venues/
+  url: http://localhost:3000/bookings
   body:
     type: json
     data: |-
       {
-        "name": "Lake Castle",
-        "address": "25 Hululu",
-        "city": "Halala"
+        "event": "6b34cc0d16fb1a8c83593099",
+        "tickets": 2
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{benToken}}"
 
 settings:
   encodeUrl: true

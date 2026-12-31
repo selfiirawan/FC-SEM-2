@@ -1,7 +1,7 @@
 info:
-  name: "wrong venue: 404"
+  name: "403 : user creates event"
   type: http
-  seq: 5
+  seq: 12
 
 http:
   method: POST
@@ -10,14 +10,16 @@ http:
     type: json
     data: |-
       {
-        "title": "Who is JSON",
-        "description": "Getting to know JSON and his red flags.",
+        "title": "Why is JSON",
+        "description": "Why not Gamora",
         "category": "Tech",
         "date": "2027-01-16T11:30:00.000Z",
-        "price": 0,
-        "venue": "000000000000000000000000"
+        "price": 99,
+        "venue": "6b31e3544ecac49f559610ef"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{aishaToken}}"
 
 settings:
   encodeUrl: true
