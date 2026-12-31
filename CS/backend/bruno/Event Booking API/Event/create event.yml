@@ -10,14 +10,16 @@ http:
     type: json
     data: |-
       {
-        "title": "Who is JSON",
-        "description": "Getting to know JSON and his red flags.",
-        "category": "Tech",
+        "title": "Doomsday",
+        "description": "Doom wants to boom",
+        "category": "Arts",
         "date": "2027-01-16T11:30:00.000Z",
-        "price": 0,
-        "venue": "6b31e3544ecac49f559610ef"
+        "price": 99,
+        "venue": "6b3607fef747a57aaebe8a20"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

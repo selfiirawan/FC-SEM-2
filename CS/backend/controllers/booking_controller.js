@@ -1,5 +1,6 @@
 const Booking = require("../models/Booking")
 const Event = require("../models/Event")
+const Venue = require("../models/Venue")
 
 exports.allBookings = async (req, res) => {
     try {
@@ -46,8 +47,22 @@ exports.createBooking = async (req, res) => {
             return res.status(404).json({ error: "Event not found" })
         }
 
+        // past event
         if (event.date < new Date()) {
             return res.status(400).json({ error: "This event is already over" })
+        }
+
+        // seats left
+        const venue = await Venue.findById(event.venue)
+        const bookings = await Booking.find({ event: event._id })
+
+        let booked = 0
+        for (const booking of bookings) {
+            booked += booking.tickets
+        }
+
+        if (booked + Number(req.body.tickets) > venue.capacity) {
+            return res.status(400).json({ error: "Not enough seats left" })
         }
 
         const newBooking = new Booking({
@@ -72,6 +87,26 @@ exports.updateBooking = async (req, res) => {
 
         if (!booking.user.equals(req.user._id)) {
             return res.status(403).json({ error: "This is not your booking" })
+        }
+
+        // seats left 
+        const event = await Event.findById(booking.event)
+        const venue = await Venue.findById(event.venue)
+        const bookings = await Booking.find({ event: booking.event })
+
+        let booked = 0
+        for (const other of bookings) {
+            if (other._id.equals(booking._id)) continue
+            booked += other.tickets
+        }
+
+        let newTickets = booking.tickets
+        if (req.body.tickets !== undefined) {
+            newTickets = Number(req.body.tickets)
+        }
+
+        if (booked + newTickets > venue.capacity) {
+            return res.status(400).json({ error: "Not enough seats left" })
         }
 
         const { tickets } = req.body

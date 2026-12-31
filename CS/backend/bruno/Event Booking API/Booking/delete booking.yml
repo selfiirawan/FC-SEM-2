@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: http://localhost:3000/bookings/6b34d442cc7108d7561bb8ac
+  url: http://localhost:3000/bookings/6b3605ce53d6118e92cbdfe0
   body:
     type: json
     data: |-
@@ -14,7 +14,7 @@ http:
       }
   auth:
     type: bearer
-    token: "{{benToken}}"
+    token: "{{aishaToken}}"
 
 settings:
   encodeUrl: true
